@@ -17,6 +17,28 @@ profile, featured/pinned content, categories or action controls. Verify current
 fields and limits. A local business may need useful hours/service-area details;
 a creator may need an editorial promise. Do not force the same checklist weights.
 
+Newer Page fields reported in 2026 include Credentials and Specialties and
+Services under About; use them if the account shows them. Page posts can also
+reportedly be reshared to the owner's profile. Add a personal comment rather
+than mirroring everything.
+
+### Pre-ad check
+
+- Name, photo, cover and category match the website and ad.
+- About says who it helps, what it does and where, in plain words.
+- A pinned post explains the offer and next step.
+- At least six recent original posts, including a face and a demonstration. The
+  number is a judgment call, not a Meta requirement.
+- Proof is real, permissioned and dated. Reviews are answered.
+- Message, call and website routes were tested on a phone.
+- Page Status shows no unresolved limits.
+
+### Profile and Page together
+
+The profile links to the Page as the workplace and stays a person's account.
+Meta's terms reportedly bar using a personal timeline primarily for commercial
+gain, so offers and ads belong on the Page.
+
 ## Prioritization
 
 Return confirmed obstacle, user impact, suggested change, evidence, and any

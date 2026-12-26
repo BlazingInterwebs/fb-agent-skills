@@ -24,6 +24,23 @@ when supplied with definitions. Unknown is null/missing, never zero. Preserve
 export names, windows, time zones, and denominator. Reach is not additive unique
 reach across posts. A changed metric definition breaks comparability.
 
+## 2026 metric changes
+
+Older unique reach and impression fields were reportedly retired in June 2026 in
+favor of media views and unique media views ("Viewers"). Never splice the old
+and new series into one trend: restart the baseline at the change. For ads,
+click-through conversions count link clicks only since March 2026, with likes,
+shares and similar actions reported separately as engage-through. Comparisons
+across that date are not like for like.
+
+## From an export to a comparison
+
+`fb-audit` includes `import_export.py`, which turns a post-level CSV export into
+the format below. Export column names vary, so name them explicitly; when one is
+missing the helper prints the columns it found. For lifetime totals, exclude
+posts younger than a week with `--min-age-hours 168`, then compare with a wide
+window such as `--age-window-hours 2160`, and disclose that ages differ.
+
 ## Helper input
 
 `compare.py` in `fb-audit` and `fb-research` accepts UTF-8 CSV or a JSON array

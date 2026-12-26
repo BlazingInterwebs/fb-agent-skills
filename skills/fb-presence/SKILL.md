@@ -26,6 +26,9 @@ button. Recommend a banner/image brief when helpful, not a nonexistent finished
 asset. Check links when accessible or mark them unverified. Avoid unsupported
 credentials, private contact exposure, and promises the content cannot fulfill.
 
+Before ads run, confirm the Page passes the pre-ad check in the presence
+reference, because people inspect it after seeing an ad.
+
 Return prioritized changes, revised copy, asset recommendations, privacy/feature
 checks, and a next action. Don't switch professional mode, change account names,
 edit Page settings, grant team access, or publish. Route post performance to

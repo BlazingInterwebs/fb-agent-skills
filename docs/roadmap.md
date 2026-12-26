@@ -1,7 +1,7 @@
 # Roadmap and release gates
 
-0.1.0 is a complete bounded pilot, not proof of growth effectiveness.
-All 13 capabilities, context templates, examples and export-based helpers are free.
+0.2.0 is a complete bounded pilot, not proof of growth effectiveness.
+All 16 capabilities, context templates, examples and export-based helpers are free.
 
 Before 1.0:
 

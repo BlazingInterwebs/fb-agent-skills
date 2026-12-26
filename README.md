@@ -7,7 +7,7 @@ Turn an idea into a post people can understand and care about. Extract
 standalone content from a long source. Build a coherent series. Learn from
 the performance you can actually measure, without guessing hidden analytics.
 
-**13 modular skills. Free, MIT-licensed, independently authored.** Designed
+**16 modular skills. Free, MIT-licensed, independently authored.** Designed
 for creators, consultants, coaches, entrepreneurs, service and small businesses,
 and personal brands. Supply your own context; no personal brand is built in.
 
@@ -28,6 +28,9 @@ See the [worked example](examples/onboarding.md).
 
 | Skill | Use it for |
 | --- | --- |
+| [fb-grow](skills/fb-grow/SKILL.md) | The ongoing system: launch ramp, weekly rhythm, ledger, team handoffs, approvals |
+| [fb-ads](skills/fb-ads/SKILL.md) | Ad account audits, budget math, campaign design, varied creative, lead quality |
+| [fb-policy](skills/fb-policy/SKILL.md) | Check drafts and ads against current rules; diagnose rejections and limits |
 | [fb-post](skills/fb-post/SKILL.md) | Text, image sequences, links, stories, education, observations, experiments and offers |
 | [fb-video](skills/fb-video/SKILL.md) | Short/long video and Reels scripts, visual beats, caption/cover briefs, Live preparation |
 | [fb-story](skills/fb-story/SKILL.md) | Frame-by-frame Facebook Stories with available-feature checks |
@@ -59,6 +62,19 @@ available discovery, attention, share and follower evidence. No guaranteed
 growth, fake controversy, copied stories, or mandatory engagement bait.
 
 ## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add BlazingInterwebs/fb-agent-skills
+/plugin install facebook-agent-skills@blazing-interwebs
+```
+
+Skills then appear as `/facebook-agent-skills:fb-grow` and so on. To update, run
+`claude plugin marketplace update blazing-interwebs`, then
+`claude plugin update facebook-agent-skills@blazing-interwebs`, and restart.
+
+### Other hosts
 
 Clone this public repository into a location you choose:
 
@@ -99,9 +115,10 @@ Available Story tools and analytics are checked, not assumed. Public reactions
 aren't private reach; views aren't leads. Unknown metrics stay unknown. Read
 the [metric schema](shared/metrics.md) and [safety rules](shared/privacy.md).
 
-**V1 drafts and analyzes.** It does not publish, send messages, scrape, change
-accounts, render media, moderate live groups, or automate keyword funnels.
-Permission to view private content isn't permission to publish it.
+**Drafting is the default.** The skills ship no publishing integration. If your
+host has an authorized tool, they can use it only for an item you approved. New
+ads are created paused, and spend always needs separate approval. No scraping,
+mass messaging, engagement bots or keyword funnels.
 
 ## Examples and helpers
 
@@ -111,6 +128,8 @@ Permission to view private content isn't permission to publish it.
 
 ```bash
 python3 -B skills/fb-audit/scripts/compare.py examples/observations.csv
+python3 -B skills/fb-policy/scripts/preflight.py examples/draft.txt --surface post
+python3 -B skills/fb-ads/scripts/ad_math.py --price 2000 --margin 0.8 --book-rate 0.3 --show-rate 0.7 --close-rate 0.25 --weekly-budget 700
 python3 -B skills/fb-human/scripts/editorial.py examples/draft.txt
 python3 -B skills/fb-video/scripts/timing.py examples/spoken.txt --wpm 150
 ```
@@ -131,7 +150,7 @@ python3 -B -m unittest discover -s tests -v
 Shared references/helpers are bundled into self-contained skills. After editing
 canonical shared files, run `python3 -B scripts/sync_resources.py` and retest.
 See [architecture](docs/architecture.md), [contributing](CONTRIBUTING.md), and
-[changelog](CHANGELOG.md). Version 0.1.0 is a pilot: automated validation does
+[changelog](CHANGELOG.md). Version 0.2.0 is a pilot: automated validation does
 not establish real-world growth effectiveness or universal host compatibility.
 
 All core functionality remains free. Optional installation, voice configuration,

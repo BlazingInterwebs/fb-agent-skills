@@ -23,6 +23,8 @@ constraints and verify current upload requirements separately from creative
 recommendations. Develop distinct accurate openings if alternatives are useful:
 recognizable problem, real consequential decision, demonstration, or supported
 result. Choose an opening whose promise the footage/script can fulfill.
+Show the subject in the first frame and make the opening work with sound off.
+Where earnings matter, note that Meta does not pay on content under 10 seconds.
 
 ## Write and review
 
@@ -45,6 +47,8 @@ Deliver the spoken script or Live agenda, opening rationale, visual beat sheet,
 appropriate caption and cover brief, and rights/production questions. Include
 a real payoff and optional reason to return. For existing footage, include
 verified timestamps only; otherwise suggest re-recording or locating the clip.
+Flag realistic AI visuals or voices for the AI label per the
+[policy guardrails](references/policy.md).
 Use `fb-repurpose` for a multi-format extraction plan, `fb-human` for explicit
 voice revision, and `fb-audit` for measured drop-offs. No rendering, downloads,
 paid generation, uploads, or broadcasting are authorized by this skill.

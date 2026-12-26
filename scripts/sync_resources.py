@@ -6,8 +6,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("audit", "comment", "dm", "group", "human", "plan", "post",
-         "presence", "reply", "repurpose", "research", "story", "video")
+NAMES = ("ads", "audit", "comment", "dm", "grow", "group", "human", "plan",
+         "policy", "post", "presence", "reply", "repurpose", "research", "story", "video")
+SCRIPTS = {"compare.py": ("audit", "research"), "preflight.py": ("ads", "policy", "post")}
 
 
 def expected_resources(root=ROOT):
@@ -16,8 +17,9 @@ def expected_resources(root=ROOT):
         for source in sorted((root / "shared").glob("*.md")):
             yield source, folder / "references" / source.name
         yield root / "LICENSE", folder / "LICENSE"
-    for name in ("audit", "research"):
-        yield root / "shared" / "compare.py", root / "skills" / ("fb-" + name) / "scripts" / "compare.py"
+    for script, names in SCRIPTS.items():
+        for name in names:
+            yield root / "shared" / script, root / "skills" / ("fb-" + name) / "scripts" / script
 
 
 def main():

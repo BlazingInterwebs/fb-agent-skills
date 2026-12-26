@@ -28,6 +28,10 @@ a compulsory engagement ritual causes reach. Plan a manageable number of
 experiments with clear metrics and windows. Record what would change the next
 plan; keep tentative creative ideas distinct from committed publication.
 
+Budget outside links explicitly, since some Pages have a monthly cap; see the
+[policy guardrails](references/policy.md). For the ongoing weekly system, launch
+ramp or team handoffs, use `fb-grow`.
+
 ## Deliver and route
 
 Return calendar with surface, audience, objective, angle, format, needed assets,

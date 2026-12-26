@@ -1,5 +1,6 @@
 import copy
 import csv
+from datetime import date, timedelta
 import importlib.util
 import json
 from pathlib import Path
@@ -21,6 +22,9 @@ def module(name, path):
 compare = module("comparison", ROOT / "shared/compare.py")
 editorial = module("editorial", ROOT / "skills/fb-human/scripts/editorial.py")
 timing = module("timing", ROOT / "skills/fb-video/scripts/timing.py")
+preflight = module("preflight", ROOT / "shared/preflight.py")
+ad_math = module("ad_math", ROOT / "skills/fb-ads/scripts/ad_math.py")
+importer = module("importer", ROOT / "skills/fb-audit/scripts/import_export.py")
 sys.path.insert(0, str(ROOT / "scripts"))
 import install
 import validate
@@ -241,7 +245,107 @@ class TimingTests(unittest.TestCase):
             timing.estimate("many words", 1e-320)
 
 
+class PreflightTests(unittest.TestCase):
+    def kinds(self, text, surface="ad"):
+        return [flag["kind"] for flag in preflight.check(text, surface)["flags"]]
+
+    def test_ad_risks(self):
+        self.assertIn("personal_attribute", self.kinds("Are you broke and tired?"))
+        self.assertIn("personal_attribute", self.kinds("Get rid of your credit card debt"))
+        self.assertIn("income_promise", self.kinds("Guaranteed clients every time"))
+        self.assertIn("income_figure", self.kinds("Make $1,000 every month"))
+        self.assertIn("timed_result", self.kinds("Five clients in 30 days"))
+        self.assertIn("meta_affiliation", self.kinds("A Meta-approved system"))
+
+    def test_harmless_copy_passes(self):
+        text = "You can book a planning session for your team. We review your lead follow-up together."
+        for surface in preflight.SURFACES:
+            with self.subTest(surface=surface):
+                self.assertEqual(self.kinds(text, surface), [])
+        self.assertEqual(self.kinds("Leave a comment about what you tried.", "post"), [])
+        self.assertEqual(self.kinds("I read every comment you leave below", "post"), [])
+
+    def test_personal_attribute_is_ad_only(self):
+        self.assertNotIn("personal_attribute", self.kinds("Are you broke?", "post"))
+
+    def test_engagement(self):
+        self.assertIn("engagement_gate", self.kinds("Like and share to unlock the guide", "post"))
+        self.assertIn("engagement_bait", self.kinds("Comment GUIDE and I'll send it", "post"))
+        self.assertIn("engagement_bait", self.kinds("Tag 3 friends", "post"))
+
+    def test_links(self):
+        text = "https://facebook.com/x https://m.me/y https://example.com/a. www.example.org"
+        flags = [f["excerpt"] for f in preflight.check(text, "post")["flags"]]
+        self.assertEqual(flags, ["https://example.com/a", "www.example.org"])
+        self.assertIn("external_link", self.kinds("https://notfacebook.com", "post"))
+        self.assertNotIn("external_link", self.kinds("https://example.com", "ad"))
+
+    def test_hashtags_and_offsets(self):
+        self.assertIn("hashtags", self.kinds("#a #b #c #d #e #f", "post"))
+        text = "Honest work. Last chance to join."
+        flag = preflight.check(text, "post")["flags"][0]
+        self.assertTrue(text[flag["start"]:].startswith(flag["excerpt"]))
+
+    def test_cli(self):
+        run = subprocess.run([sys.executable, "-B", str(ROOT / "skills/fb-policy/scripts/preflight.py"), "-", "--surface", "ad"],
+                             input="Get rich", capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout)["flags"][0]["kind"], "income_promise")
+
+
+class AdMathTests(unittest.TestCase):
+    base = dict(price=2000, margin=0.8, book_rate=0.3, show_rate=0.7, close_rate=0.25)
+
+    def test_unit_economics(self):
+        result = ad_math.plan(**self.base)
+        self.assertEqual(result["breakeven_cost_per_lead"], 84)
+        self.assertEqual(result["target_cost_per_lead"], 42)
+        self.assertEqual(result["target_cost_per_customer"], 800)
+        self.assertEqual(result["leads_per_customer"], 19.0)
+
+    def test_ad_set_limit(self):
+        self.assertEqual(ad_math.plan(**self.base, weekly_budget=700)["max_ad_sets"], 0)
+        self.assertIn("one ad set", ad_math.plan(**self.base, weekly_budget=700)["advice"])
+        self.assertEqual(ad_math.plan(**self.base, weekly_budget=1000, cost_per_result=10)["max_ad_sets"], 2)
+
+    def test_rejects_bad_rates(self):
+        for change in ({"close_rate": 25}, {"margin": 0}, {"price": float("nan")}, {"show_rate": -1}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                ad_math.plan(**dict(self.base, **change))
+
+
+class ImportTests(unittest.TestCase):
+    row = {"Post ID": "1", "Publish time": "12/01/2026 09:00", "Post type": "Photos",
+           "Permalink": "https://facebook.com/1", "Reactions": "1,204", "Comments": ""}
+    args = dict(account="a", metrics=["Reactions", "Comments"],
+                observed_at="2026-12-03T17:00:00+00:00", utc_offset="-0800")
+
+    def test_round_trip_into_compare(self):
+        rows = importer.convert([self.row], distribution="organic", **self.args)
+        result = compare.normalize(rows)
+        self.assertEqual(result[0]["value"], 1204)
+        self.assertIsNone(result[1]["value"])
+        self.assertEqual(result[0]["age_hours"], 48)
+        self.assertEqual(compare.analyze(rows)["observations"][1]["status"], "missing_metric")
+
+    def test_unknown_distribution_by_default(self):
+        self.assertEqual(importer.convert([self.row], **self.args)[0]["distribution"], "unknown")
+
+    def test_missing_column_lists_actual_columns(self):
+        with self.assertRaisesRegex(ValueError, "Reach.*This file has: Post ID"):
+            importer.convert([self.row], **dict(self.args, metrics=["Reach"]))
+
+    def test_min_age_and_future(self):
+        self.assertEqual(importer.convert([self.row], min_age_hours=168, **self.args), [])
+        with self.assertRaises(ValueError):
+            importer.convert([self.row], **dict(self.args, observed_at="2026-11-01T00:00:00+00:00"))
+
+
 class PackagingTests(unittest.TestCase):
+    def test_evidence_age(self):
+        reviewed = date.today() - timedelta(days=validate.evidence_age())
+        self.assertEqual(validate.evidence_age(today=reviewed + timedelta(days=31)), 31)
+
     def test_repository_valid(self):
         self.assertEqual(validate.validate_repo(), [])
 
@@ -288,7 +392,7 @@ class PackagingTests(unittest.TestCase):
             self.assertTrue(any("broken/outside" in e for e in validate.validate_skill(folder)))
 
     def test_all_skill_names_and_licenses(self):
-        self.assertEqual(len(NAMES), 13)
+        self.assertEqual(len(NAMES), 16)
         for name in NAMES:
             self.assertEqual((ROOT / "skills" / ("fb-" + name) / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
 

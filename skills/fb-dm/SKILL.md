@@ -26,5 +26,5 @@ collaboration, unwanted/spam, or hold; use only necessary private excerpts.
 Return per-thread draft and action recommendation. Don't export contacts,
 enrich identities, move conversations to another service, send, schedule, or
 trigger a keyword delivery system. If an API integration is requested, state
-that it is outside this skill and needs separate current permission/window
-verification. Never invent that Facebook will allow an automated message.
+that it is outside this skill. For Page messages, check the reply windows and
+retired tags in the [policy guardrails](references/policy.md) before drafting. Never invent that Facebook will allow an automated message.

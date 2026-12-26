@@ -27,6 +27,17 @@ at runtime; missing data is unknown, not an invitation to invent it.
 - Claims still awaiting verification:
 - No invented credentials, results, urgency or testimonials:
 
+## Ads and sales (only if relevant)
+
+- Price, gross margin, booking, show and close rates; real or estimated:
+- Definition of a qualified lead; who follows up and how fast:
+- Tracking status, landing page, approved budget and hard spending cap:
+
+## Team and approvals
+
+- Who owns each channel and where the shared calendar lives:
+- What agents may do under a standing approval, and what always needs the user:
+
 ## Boundaries and production
 
 - Private topics, people and material that may not be published:
