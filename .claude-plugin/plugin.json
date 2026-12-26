@@ -1,0 +1,18 @@
+{
+  "name": "facebook-agent-skills",
+  "version": "0.2.0",
+  "description": "Facebook growth system: content, conversations, ads, policy checks and evidence-led improvement. Drafts by default; acts only through connected tools with approval.",
+  "author": {
+    "name": "Blazing Interwebs"
+  },
+  "repository": "https://github.com/BlazingInterwebs/fb-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "facebook",
+    "content",
+    "creators",
+    "audience-growth",
+    "meta-ads",
+    "agent-skills"
+  ]
+}

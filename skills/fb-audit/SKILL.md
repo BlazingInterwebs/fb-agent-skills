@@ -19,6 +19,8 @@ visible fields, not a complete retention curve or attributable leads.
 If only public response counts exist, offer a limited response audit, not
 an end-to-end channel or algorithm diagnosis.
 
+For a post-level CSV export, first run `scripts/import_export.py`; it needs the
+export time, UTC offset, metric columns and whether any post was boosted.
 Normalize without inventing metric definitions or unknown counts. Where
 appropriate, run `python3 /resolved/fb-audit/scripts/compare.py observations.csv`.
 Inspect warnings, zero/insufficient baselines, and cohort comparability before
@@ -45,4 +47,4 @@ Return coverage and limitations, primary objective metrics, traceable findings,
 competing explanations, practical corrections, and a manageable experiment
 list with metric, window and decision rule. 'Inconclusive' is a useful outcome.
 Route learnings to `fb-plan` and selected revisions to composition skills when
-available. No scraping, publishing changes, deletion, or account adjustments.
+available. Send ad account questions to `fb-ads`. No scraping, publishing changes, deletion, or account adjustments.

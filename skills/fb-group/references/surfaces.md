@@ -1,6 +1,6 @@
 # Facebook surfaces and feature checks
 
-Last researched: 2026-10-08. Announcements describe capabilities and rollouts,
+Last researched: 2026-12-26. Announcements describe capabilities and rollouts,
 not a guarantee that a specific account has every feature today.
 
 | Surface | Content context | Evidence boundary |
@@ -17,14 +17,16 @@ every post is public. Never change privacy settings for distribution.
 ## Formats
 
 - Text/image/link posts: choose intent first, then format. A link post must
-  still tell readers what is useful at the destination. No universal rule
-  requires hiding links in comments, avoiding links, or using a hashtag quota.
+  still tell readers what is useful at the destination. Some Pages have a
+  monthly cap on outside links, and first-comment links reportedly count. Check
+  the account's notice and the [policy guardrails](policy.md) before planning links.
 - Multi-image content: provide an image sequence and captions when appropriate.
   Confirm the current organic composer/presentation. Do not promise LinkedIn
-  document uploads or Instagram carousel mechanics. Ads carousels are outside V1.
+  document uploads or Instagram carousel mechanics. Paid carousels belong to `fb-ads`.
 - Video/Reels: Meta announced unified new-video sharing as Reels, with short
   and long lengths and flexible formats. Confirm current upload requirements;
   don't impose a universal short duration or 9:16 ratio on all Facebook video.
+  Realistic AI visuals or voices need the AI label to stay recommendable.
 - Stories: verify audience, available links/stickers, duration, safe zones,
   caption tools, and insights in the user's current account. Do not import
   Instagram interactive features or analytics as guaranteed Facebook tools.
@@ -32,9 +34,9 @@ every post is public. Never change privacy settings for distribution.
   no broadcasting. Meta announced a 30-day retention policy for new profile/Page
   Live recordings. Recommend authorized preservation of owned originals, but
   do not download or transfer them unless requested.
-- Messenger: personal and Page messaging are different contexts. Drafting is
-  supported; automated sending, API windows, and permissions are not supplied
-  by this pack. Verify current official requirements before a separate integration.
+- Messenger: personal and Page messaging are different contexts. Reply windows
+  and retired tags are in the [policy guardrails](policy.md). No sending
+  integration is supplied.
 - Groups/Forum: local rules and community needs remain the brief. Forum is an
   evolving Groups-related surface, not a bundled capability or permission.
 

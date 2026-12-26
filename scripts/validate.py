@@ -2,6 +2,7 @@
 """Validate the shipped flat-frontmatter subset, local links, and resources."""
 
 import ast
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -83,14 +84,28 @@ def validate_repo(root=ROOT):
         for field in ("name", "version", "description", "license"):
             if not plugin.get(field):
                 errors.append("plugin missing " + field)
-        if plugin.get("version") != "0.1.0" or plugin.get("license") != "MIT":
-            errors.append("release metadata mismatch")
+        claude = json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+        latest = re.search(r"^## (\d+\.\d+\.\d+)", changelog, re.M)
+        versions = {plugin.get("version"), claude.get("version"), latest[1] if latest else None}
+        if len(versions) != 1 or plugin.get("license") != "MIT":
+            errors.append("release metadata mismatch: manifests and changelog must share one version")
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
     return errors
 
 
+def evidence_age(root=ROOT, today=None):
+    """Days since the evidence register was reviewed; None if the date is missing."""
+    match = re.search(r"^Reviewed (\d{4}-\d{2}-\d{2})", (root / "shared/evidence.md").read_text(encoding="utf-8"), re.M)
+    return ((today or date.today()) - date.fromisoformat(match[1])).days if match else None
+
+
 if __name__ == "__main__":
     issues = validate_repo()
+    age = evidence_age()
+    # Advisory only: an old review date must not break CI on an unrelated change.
+    if age is None or age > 30:
+        print("Warning: recheck shared/evidence.md and shared/policy.md; last review was %s days ago." % age, file=sys.stderr)
     print(json.dumps({"skills": len(NAMES), "errors": issues, "result": "PASS" if not issues else "FAIL"}, indent=2))
     raise SystemExit(bool(issues))

@@ -9,7 +9,7 @@ Read [runtime](references/runtime.md). Use [surface checks](references/surfaces.
 when choosing presentation, [growth](references/growth.md) for audience-growth
 briefs, and [privacy](references/privacy.md) when source material is sensitive.
 Choose intent using [post modes](references/post-modes.md); load only the
-relevant mode, not a fixed hook formula for every request.
+relevant mode. For opening lines use [openings](references/openings.md).
 
 ## Develop the piece
 
@@ -39,6 +39,10 @@ or link-preview instructions only when applicable. State assumptions and
 unverified claims outside the publishable copy. For growth or experiments,
 briefly identify the payoff, reason to return, and available measure of success.
 Do not claim a post will go viral or is technically upload-ready without assets.
+
+Before returning a post meant for publication, run
+`python3 /resolved/fb-post/scripts/preflight.py draft.txt --surface post` or check
+the [policy guardrails](references/policy.md) by hand, and resolve real issues.
 
 ## Handoffs
 

@@ -10,6 +10,9 @@ requested deliverable needs it; one post doesn't require a research campaign.
 
 | Capability | Authority | Related handoff |
 | --- | --- | --- |
+| Operating rhythm, ramp, handoffs | fb-grow | Coordinates every specialist |
+| Paid decisions and account audits | fb-ads | Creative to post/video, checks to policy |
+| Rule checks and rejections | fb-policy | Corrected copy to its owner |
 | External examples and outliers | fb-research | Concept to post/video |
 | Published-account learning | fb-audit | Evidence to plan/revision |
 | Source extraction | fb-repurpose | Briefs to format skills |
@@ -26,7 +29,7 @@ Each `SKILL.md` has a short frontmatter description and operational entrypoint.
 Conditional references are loaded when relevant. Canonical common resources
 live in `shared/`; `scripts/sync_resources.py` mechanically bundles identical
 copies plus licenses inside every skill. Audit/research each receive the same
-comparison helper. Every folder can be copied independently without a shared
+comparison helper; ads/policy/post receive the same preflight helper. Every folder can be copied independently without a shared
 installation outside that folder. Siblings are optional; fallbacks are explicit.
 
 This intentionally accepts bundled storage duplication to avoid dependency

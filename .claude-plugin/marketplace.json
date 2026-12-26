@@ -1,0 +1,14 @@
+{
+  "name": "blazing-interwebs",
+  "description": "Agent skills from Blazing Interwebs.",
+  "owner": {
+    "name": "Blazing Interwebs"
+  },
+  "plugins": [
+    {
+      "name": "facebook-agent-skills",
+      "source": "./",
+      "description": "Facebook growth system: content, conversations, ads, policy checks and evidence-led improvement. Drafts by default; acts only through connected tools with approval."
+    }
+  ]
+}

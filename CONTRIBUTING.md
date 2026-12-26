@@ -17,6 +17,13 @@ source. Don't grow the inventory by splitting every post intention into a skill.
 6. Document evidence scope/date and limitations. Keep official guidance,
    observation and hypothesis distinct. Add a changelog entry for user-facing changes.
 
+## Keeping it current
+
+Monthly, or when Meta announces a change: open each source in `shared/evidence.md`,
+correct `shared/policy.md`, update both review dates, sync, and add a changelog
+line. Turn a performance lesson into an instruction only when several comparable
+posts support it, and describe it without private account data.
+
 ## Contribution boundaries
 
 No private exports, brand files, client stories, personal identifiers, tokens,

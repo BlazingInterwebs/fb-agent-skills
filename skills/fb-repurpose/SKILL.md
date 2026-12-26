@@ -10,6 +10,9 @@ using source material, and [extraction](references/extraction.md). Use
 [surfaces](references/surfaces.md) for formats and [growth](references/growth.md)
 for audience-growth objectives.
 
+For coaching, sales or client calls, follow
+[coaching calls](references/coaching-calls.md) first; it covers permission.
+
 ## Extract before composing
 
 Read the complete available source. If only an excerpt is accessible, identify

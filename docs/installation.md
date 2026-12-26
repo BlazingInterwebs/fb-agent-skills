@@ -26,6 +26,12 @@ skills, rewrites host config, downloads dependencies, or stores brand data.
 Manual installation means copying the complete chosen `skills/fb-*` folders,
 including references, scripts and license, not just `SKILL.md`.
 
+## Claude Code
+
+Add the marketplace and install as shown in the README. The repository root is
+the plugin, so every skill and helper is included and updates arrive through the
+marketplace. Bump the version in both manifests and the changelog together.
+
 ## Host compatibility
 
 | Host/mode | Intended support | Verification scope |

@@ -20,6 +20,10 @@ Deliver public answers publicly when appropriate; suggest a private channel
 only to protect sensitive detail or meet a legitimate expressed request.
 Request/confirm consent before unrelated private outreach; `fb-dm` only drafts.
 
+Facebook's own Creator Assistant or Page comment automations may be available.
+Prefer reviewed drafts for real questions, and keep automation to simple,
+expected answers. A Page gets one private reply per comment, within 7 days.
+
 Return a triage table with comment identifier, recommended action, draft, and
 reason if useful. Mark unanswered factual questions for the user rather than
 inventing answers. Moderation/escalation entries are recommendations, not
